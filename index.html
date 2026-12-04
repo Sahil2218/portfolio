@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sahil’s software engineering portfolio and public GitHub work.">
+<title>Sahil • Software Engineer</title>
+<style>
+:root{color-scheme:light;--bg:#f8f7f4;--panel:#fff;--soft:#f0ede7;--ink:#211e2a;--muted:#5e586a;--line:#dedbe4;--accent:#5639cf;--accent-bg:#ece6ff;--hero:#e9e0ff;--mint:#e1f4e4;--peach:#fee7d9;--focus:#4b31be;--shadow:0 14px 37px #36245e0c;--gutter:clamp(16px,3.7vw,48px)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#17151c;--panel:#221f29;--soft:#2d2837;--ink:#f7f3ff;--muted:#c4bcd0;--line:#443a54;--accent:#d1c2ff;--accent-bg:#3c3153;--hero:#302444;--mint:#273c34;--peach:#412c37;--focus:#d1c2ff;--shadow:none}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body,button,input{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+button{color:inherit;cursor:pointer;font-size:inherit}
+button,a,input{outline-offset:4px}
+:focus-visible{outline:3px solid var(--focus)}
+svg{display:block}
+[hidden]{display:none!important}
+.skip{position:fixed;z-index:5;top:10px;left:10px;transform:translateY(-150%);background:var(--panel);padding:12px;border-radius:8px}.skip:focus{transform:none}
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100dvh}
+.side{position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;background:var(--panel);border-right:1px solid var(--line);padding:25px 16px 18px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:740;line-height:1.2;margin:2px 6px 28px}
+.brand small{display:block;font-size:11px;font-weight:550;color:var(--muted);margin-top:4px}
+.logo{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;color:var(--accent);background:var(--accent-bg);font-size:17px;font-weight:850}
+.search-toggle,.theme{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg);border-radius:11px;padding:9px 11px;font-size:13px;color:var(--muted);min-height:42px}
+.search-toggle:hover,.theme:hover{border-color:var(--accent);color:var(--ink)}
+kbd{margin-left:auto;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font:11px ui-monospace,monospace;white-space:nowrap}
+.nav-label{font:650 10px ui-monospace,monospace;letter-spacing:.16em;color:var(--muted);margin:28px 10px 9px;text-transform:uppercase}
+nav{display:grid;gap:3px}nav a{padding:9px 10px;border-radius:9px;font-size:14px;color:var(--muted);min-height:42px;display:flex;gap:10px;align-items:center}nav a:hover,nav a[aria-current=location]{background:var(--accent-bg);color:var(--accent)}.nav-dot{font-weight:700;font-family:ui-monospace,monospace;font-size:11px}
+.side-foot{margin-top:auto;display:flex;align-items:center;gap:7px}.side-foot .theme{flex:1}
+main{max-width:1470px;width:100%;margin:auto;padding:28px var(--gutter) 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;color:var(--muted);font-size:12px}
+.top a:hover,.text-link:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{position:relative;z-index:0;isolation:isolate;overflow:hidden;min-height:365px;background:var(--hero);border:1px solid color-mix(in srgb,var(--accent),transparent 75%);border-radius:24px;padding:clamp(22px,4.8vw,55px);display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,26%);gap:2vw;align-items:center}
+.hero::after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(var(--accent) .85px,transparent 1px) 0 0/17px 17px;opacity:.13;mask-image:linear-gradient(90deg,transparent 37%,black 100%);pointer-events:none}
+.eyebrow{margin:0 0 19px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:100vw;background:var(--panel);padding:4px 10px;color:var(--accent);font:650 10px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:100%;background:var(--accent)}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(47px,7.25vw,104px);line-height:.94;letter-spacing:-.09em;margin-bottom:20px}
+h1 em{font-style:normal;color:var(--accent)}
+.hero p:not(.eyebrow){max-width:34rem;color:var(--muted);margin-bottom:23px;font-size:clamp(15px,1.7vw,18px)}
+.cta{display:flex;gap:9px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);padding:10px 15px;min-height:44px;border-radius:10px;font-size:13px;font-weight:680;background:var(--panel)}.btn:hover{border-color:var(--accent)}.btn.primary{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.hero-art{position:relative;aspect-ratio:1/1;max-width:240px;width:100%;margin-inline:auto;color:var(--accent);transform:rotate(6deg)}.hero-art .art-frame{position:absolute;inset:0;border:1px solid currentColor;border-radius:26%;opacity:.28;transform:rotate(-14deg)}.hero-art .art-inner{position:absolute;inset:8%;display:grid;place-items:center;border:1px solid currentColor;border-radius:26%;background:var(--panel);box-shadow:9px 10px 0 var(--accent-bg)}.hero-art svg{width:65%;height:auto}.hero-art .art-tag{position:absolute;right:-3%;bottom:-1%;transform:rotate(-5deg);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:5px 7px;font:600 9px ui-monospace,monospace;white-space:nowrap}
+section{scroll-margin-top:18px}.directory{margin-top:43px}.section-head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:17px}.section-head h2,.about h2{font-size:clamp(26px,3.5vw,43px);line-height:1;letter-spacing:-.055em;margin-bottom:7px}.section-head p,.about p,.foot{color:var(--muted);margin-bottom:0}.kicker{font:650 10px ui-monospace,monospace;letter-spacing:.13em;color:var(--accent);text-transform:uppercase;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:17px;display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0;min-height:180px;transition:transform .18s ease,border-color .18s ease}
+a.card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--shadow)}
+.card .tile{width:42px;height:42px;border-radius:11px;background:var(--accent-bg);display:grid;place-items:center;color:var(--accent);font:700 17px ui-monospace,monospace}
+.card:nth-child(2) .tile{background:var(--mint);color:var(--ink)}.card:nth-child(3) .tile{background:var(--peach);color:var(--ink)}.card h3{font-size:17px;line-height:1.25;letter-spacing:-.025em;margin:4px 0 0}.card p{font-size:13px;color:var(--muted);margin:0}.card span:last-child{margin-top:auto;font-size:12px;color:var(--accent);font-weight:700}
+.about{background:var(--soft);border:1px solid var(--line);border-radius:16px;margin:21px 0 0;padding:clamp(18px,3vw,30px)}.about p{max-width:50ch}
+.foot{display:flex;justify-content:space-between;gap:12px;padding:20px 0;margin:12px 0 0;border-top:1px solid var(--line);font-size:12px}
+dialog{width:min(90vw,510px);border:1px solid var(--line);border-radius:16px;padding:0;background:var(--panel);color:var(--ink);box-shadow:0 22px 70px #0004}dialog::backdrop{background:#1c1426a3}.quick-head{padding:13px;border-bottom:1px solid var(--line);display:flex;gap:7px}.quick-head input{width:100%;min-width:0;border:1px solid var(--line);border-radius:9px;padding:10px;background:var(--bg);color:var(--ink);font-size:16px}.quick-head button{border:1px solid var(--line);border-radius:9px;background:var(--bg);font-size:13px}.results{margin:0;padding:8px;list-style:none}.results a{display:block;padding:10px;border-radius:8px}.results a:hover,.results a:focus{background:var(--accent-bg)}.results small{display:block;color:var(--muted)}.empty-results{padding:10px 15px;color:var(--muted)}
+@media(max-width:960px){.shell{grid-template-columns:177px minmax(0,1fr)}.side{padding-inline:11px}.grid{gap:9px}.card{padding:13px}.hero{min-height:320px}}
+@media(max-width:720px){.shell{display:block}.side{height:auto;z-index:3;display:flex;flex-direction:row;align-items:center;gap:8px;border:0;border-bottom:1px solid var(--line);padding:8px var(--gutter)}.brand{margin:0 auto 0 0;font-size:13px}.brand small,.nav-label,.side nav,.side kbd{display:none}.side-foot{margin:0}.theme,.search-toggle{padding:8px;min-width:42px;justify-content:center}.theme .theme-label,.search-toggle .search-label{display:none}.logo{width:32px;height:32px}.top{margin-bottom:10px}main{padding-top:17px}section{scroll-margin-top:75px}.directory{margin-top:32px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:450px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.hero-art{display:none}.top .location{display:none}.grid{grid-template-columns:minmax(0,1fr)}.card{min-height:148px}.card h3{margin-top:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<aside class="side" aria-label="Portfolio workspace">
+  <a class="brand" href="#overview"><span class="logo" aria-hidden="true">S</span><span>Sahil<small>Portfolio</small></span></a>
+  <button type="button" class="search-toggle" id="open-search" aria-label="Open quick navigation"><span aria-hidden="true">⌕</span><span class="search-label">Quick find</span><kbd id="shortcut" aria-hidden="true">Ctrl K</kbd></button>
+  <p class="nav-label">Workspace</p>
+  <nav aria-label="Portfolio sections"><a href="#overview" aria-current="location"><span class="nav-dot" aria-hidden="true">01</span>Overview</a><a href="#work"><span class="nav-dot" aria-hidden="true">02</span>Work</a><a href="#about"><span class="nav-dot" aria-hidden="true">03</span>About</a></nav>
+  <div class="side-foot"><button type="button" class="theme" id="theme-toggle" aria-label="Toggle color theme"><span id="theme-glyph" aria-hidden="true">☾</span><span class="theme-label">Theme</span></button></div>
+</aside>
+<main id="main">
+  <div class="top"><span class="location">Portfolio / Overview</span><a href="https://github.com/Sahil2218">GitHub&nbsp;↗</a></div>
+  <section id="overview" class="hero" aria-labelledby="hero-heading">
+    <div>
+      <p class="eyebrow">Software engineering</p>
+      <h1 id="hero-heading">Hi, I’m <em>Sahil.</em></h1>
+      <p>I’m a software engineer at Imperva, a Thales company. This is where I keep my public work and project notes.</p>
+      <div class="cta"><a class="btn primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a><a class="btn" href="https://github.com/Sahil2218">GitHub <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="art-frame"></div><div class="art-inner"><svg viewBox="0 0 113 78" fill="none"><path d="M35 17 12 39l23 22m43-44 23 22-23 22M66 12 48 66" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="art-tag">BUILD / LEARN</span></div>
+  </section>
+  <section id="work" class="directory" aria-labelledby="work-heading">
+    <div class="section-head"><div><p class="kicker">01 / Work</p><h2 id="work-heading">Project directory</h2><p>Browse what’s public or find out a little more about me.</p></div></div>
+    <div class="grid">
+      <a class="card" href="https://github.com/Sahil2218?tab=repositories"><span class="tile" aria-hidden="true">[]</span><h3>Public repositories</h3><p>Explore code and projects I’ve shared on GitHub.</p><span>Browse repositories ↗</span></a>
+      <div class="card"><span class="tile" aria-hidden="true">≡</span><h3>Case studies</h3><p>Longer write-ups will live here when they’re ready.</p><span>Not yet published</span></div>
+      <a class="card" href="#about"><span class="tile" aria-hidden="true">i</span><h3>About me</h3><p>A quick intro and where to find me online.</p><span>Read more ↓</span></a>
+    </div>
+  </section>
+  <section id="about" class="about" aria-labelledby="about-heading"><p class="kicker">02 / Profile</p><h2 id="about-heading">About</h2><p>I’m Sahil, a software engineer at Imperva (Thales). You can find my public projects and activity on <a class="text-link" href="https://github.com/Sahil2218"><strong>GitHub&nbsp;↗</strong></a>.</p></section>
+  <footer class="foot"><span>Sahil · Portfolio</span><a href="#overview">Back to top ↑</a></footer>
+</main>
+</div>
+<dialog id="quick-find" aria-label="Quick navigation">
+  <div class="quick-head"><input id="quick-input" type="search" aria-label="Find a section or link" placeholder="Find a section or link…" autocomplete="off"><button type="button" id="close-search">Close</button></div>
+  <ul class="results" id="quick-results">
+    <li><a href="#overview">Overview <small>Portfolio home</small></a></li>
+    <li><a href="#work">Project directory <small>Work and case studies</small></a></li>
+    <li><a href="#about">About <small>Software engineering profile</small></a></li>
+    <li><a href="https://github.com/Sahil2218?tab=repositories">Public repositories <small>GitHub projects</small></a></li>
+    <li><a href="https://github.com/Sahil2218">GitHub profile <small>Sahil2218</small></a></li>
+  </ul>
+  <p id="empty-results" class="empty-results" role="status" hidden>No matching results.</p>
+</dialog>
+<script>
+const $=id=>document.getElementById(id);
+const dialog=$('quick-find'), input=$('quick-input'), entries=[...$('quick-results').querySelectorAll('li')];
+const theme=$('theme-toggle'), search=$('open-search'), modeQuery=window.matchMedia('(prefers-color-scheme: dark)');
+const mac=/Mac|iPhone|iPad/i.test(navigator.platform);
+$('shortcut').textContent=mac?'⌘ K':'Ctrl K';
+let customTheme=null, origin=null;
+try{const stored=localStorage.getItem('sahil-portfolio-theme'); if(stored==='dark'||stored==='light')customTheme=stored;}catch{}
+function setTheme(){const value=customTheme||(modeQuery.matches?'dark':'light');document.documentElement.dataset.theme=value;$('theme-glyph').textContent=value==='dark'?'☀':'☾';theme.setAttribute('aria-label',value==='dark'?'Switch to light theme':'Switch to dark theme');}
+setTheme();
+modeQuery.addEventListener('change',setTheme);
+theme.addEventListener('click',()=>{customTheme=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('sahil-portfolio-theme',customTheme);}catch{}setTheme();});
+function filter(){const q=input.value.trim().toLowerCase();let any=false;for(const item of entries){item.hidden=!item.textContent.toLowerCase().includes(q);any||=!item.hidden;}$('empty-results').hidden=any;}
+function openFind(){if(dialog.open)return;origin=document.activeElement;input.value='';filter();dialog.showModal();input.focus();}
+search.addEventListener('click',openFind);
+$('close-search').addEventListener('click',()=>dialog.close());
+input.addEventListener('input',filter);
+dialog.addEventListener('close',()=>origin?.focus());
+dialog.addEventListener('click',event=>{if(event.target.closest('a'))dialog.close();else if(event.target===dialog){const box=dialog.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dialog.close();}});
+document.addEventListener('keydown',event=>{if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'){event.preventDefault();dialog.open?dialog.close():openFind();}});
+dialog.addEventListener('keydown',event=>{if(!['ArrowDown','ArrowUp','Enter'].includes(event.key))return;const links=entries.filter(x=>!x.hidden).map(x=>x.querySelector('a'));if(!links.length)return;const index=links.indexOf(document.activeElement);if(event.key==='Enter'&&document.activeElement===input){event.preventDefault();links[0].click();}else if(event.key!=='Enter'){event.preventDefault();links[index<0?(event.key==='ArrowDown'?0:links.length-1):(index+(event.key==='ArrowDown'?1:links.length-1))%links.length].focus();}});
+function updateNav(){const hash=['#work','#about'].includes(location.hash)?location.hash:'#overview';for(const a of document.querySelectorAll('nav a')){if(a.getAttribute('href')===hash)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}}
+window.addEventListener('hashchange',updateNav);updateNav();
+</script>
+</body></html>
